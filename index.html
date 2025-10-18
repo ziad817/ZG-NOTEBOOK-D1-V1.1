@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<!--
+==============================================================================================================
+||                                                                                                          ||
+||                                       NOTEBOOK D1 - BY ZG ZIAD GAMAL                                     ||
+||                                   RE-ENGINEERED BY GEMINI BASED ON ZG CODE                               ||
+||                                          (MODIFIED AS PER USER REQUEST)                                  ||
+==============================================================================================================
+-->
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOTEBOOK D1</title>
+
+    <!-- External Libraries & Fonts -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Oswald:wght@400;700&family=Roboto:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /**********************************************************************************************************/
+        /*                                                                                                        */
+        /*                      STYLESHEET SECTION 1: GLOBAL STYLES & LIQUID GLASS THEME                          */
+        /*                                                                                                        */
+        /**********************************************************************************************************/
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #6c757d;
+            --success-color: #28a745;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #17a2b8;
+            --border-radius: 20px; /* MODIFICATION: Increased border-radius for softer edges */
+            --transition-speed: 0.3s;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+
+            /* Light Mode Gradients & Colors */
+            --gradient-light-1: #f8f9fa; --gradient-light-2: #e9ecef; --gradient-light-3: #f1f3f5; --gradient-light-4: #ffffff;
+            --bg-color: #f0f2f5;
+            --surface-color: rgba(255, 255, 255, 0.5);
+            --surface-secondary-color: rgba(255, 255, 255, 0.3);
+            --text-color: #1c1c1e;
+            --text-muted-color: #555;
+            --border-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode {
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --primary-color: #3b9bff;
+            --warning-color: #f7a200;
+            --info-color: #27c1d6;
+
+            /* Dark Mode Gradients & Colors */
+            --gradient-dark-1: #1c1c1e; --gradient-dark-2: #2c2c2e; --gradient-dark-3: #3a3a3c; --gradient-dark-4: #121212;
+            --bg-color: #1c1c1e;
+            --surface-color: rgba(44, 44, 46, 0.3);
+            --surface-secondary-color: rgba(58, 58, 60, 0.4);
+            --text-color: #f5f5f7;
+            --text-muted-color: #a0a0a0;
+            --border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        html, body { margin: 0; padding: 0; box-sizing: border-box; }
+        *, *::before, *::after { box-sizing: inherit; }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: linear-gradient(-45deg, var(--gradient-light-1), var(--gradient-light-2), var(--gradient-light-3), var(--gradient-light-4));
+            background-size: 400% 400%;
+            animation: gradientBG 20s ease infinite;
+            transition: background var(--transition-speed);
+        }
+        body.dark-mode::before {
+            background: linear-gradient(-45deg, var(--gradient-dark-1), var(--gradient-dark-2), var(--gradient-dark-3), var(--gradient-dark-4));
+            background-size: 400% 400%;
+            animation-name: gradientBG;
+        }
+        body.animation-paused::before { animation-play-state: paused; }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+        body.lang-zh { font-family: 'Noto Sans SC', 'Cairo', sans-serif; }
+        body.lang-en { font-family: 'Roboto', 'Cairo', sans-serif; }
+
+        .header-container {
+            position: sticky;
+            top: 20px;
+            z-index: 1000;
+            background-color: var(--surface-color);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 5px 25px var(--shadow-color);
+            transition: all var(--transition-speed) ease;
+            max-width: 1300px;
+            margin: 20px auto 0 auto;
+            border-radius: var(--border-radius);
+            padding: 10px 20px;
+        }
+        .app-header {
+            width: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .app-brand {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .app-brand img { width: 40px; height: auto; }
+        .app-brand span {
+            color: var(--text-color);
+        }
+        .app-controls { 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            flex-wrap: wrap; 
+            margin-inline-start: auto;
+        }
+        
+        .language-switcher { display: flex; background: var(--surface-secondary-color); border-radius: 25px; padding: 5px; border: 1px solid var(--border-color); }
+        .language-switcher button { background: transparent; border: none; color: var(--text-color); padding: 8px 15px; border-radius: 20px; cursor: pointer; transition: all 0.3s ease; font-weight: bold; }
+        .language-switcher button.active { background: var(--primary-color); color: #fff; box-shadow: 0 2px 10px color-mix(in srgb, var(--primary-color) 50%, transparent); }
+        
+        .services-switcher { position: relative; }
+        .services-switcher-dropdown { display: none; position: absolute; top: 120%; background-color: var(--surface-color); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 4px 15px var(--shadow-color); overflow: hidden; z-index: 1500; min-width: 160px; }
+        body[dir="rtl"] .services-switcher-dropdown { left: 0; }
+        body[dir="ltr"] .services-switcher-dropdown { right: 0; }
+        .services-switcher-dropdown a { display: block; width: 100%; padding: 10px 20px; background: none; border: none; color: var(--text-color); cursor: pointer; text-align: inherit; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .services-switcher-dropdown a:hover { background-color: var(--bg-color); }
+
+        .control-btn { background: var(--surface-secondary-color); border: 1px solid var(--border-color); border-radius: 50%; width: 40px; height: 40px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-color); transition: all var(--transition-speed) ease; flex-shrink: 0; }
+        .control-btn:hover { background-color: var(--bg-color); transform: rotate(15deg); }
+        .control-btn .icon-moon { display: none; } .control-btn .icon-sun { display: block; }
+        body.dark-mode .control-btn .icon-moon { display: block; } body.dark-mode .control-btn .icon-sun { display: none; }
+
+        .btn {
+            padding: 12px 25px; font-size: 1.1rem; font-weight: bold; color: #fff; background-color: var(--primary-color); border: 1px solid transparent; border-radius: 12px; cursor: pointer; transition: all var(--transition-speed); display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+            position: relative; overflow: hidden;
+        }
+        .btn::before {
+            content: ''; position: absolute; top: 0; left: -150%; width: 100%; height: 100%;
+            background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+            transform: skewX(-25deg); transition: left 0.8s ease;
+        }
+        .btn:hover::before { left: 150%; }
+        .btn:hover:not(:disabled) { opacity: 0.9; transform: translateY(-2px); box-shadow: 0 4px 12px color-mix(in srgb, var(--primary-color) 40%, transparent); }
+        .btn.btn-secondary { background-color: var(--secondary-color); }
+        .btn.btn-success { background-color: var(--success-color); }
+
+        .hidden { display: none !important; }
+
+        /**********************************************************************************************************/
+        /*                                                                                                        */
+        /*                              STYLESHEET SECTION 2: PAGE CONTENT                                        */
+        /*                                                                                                        */
+        /**********************************************************************************************************/
+        .main-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .main-page-grid {
+            display: flex;
+            flex-direction: column;
+        }
+        .main-page-summary { display: none; /* Hidden by default */ }
+
+        @media (min-width: 992px) {
+            .main-page-grid {
+                display: grid;
+                grid-template-columns: 1.2fr 1fr; 
+                gap: 40px;
+                align-items: start;
+                margin-top: 40px;
+            }
+            .main-page-summary {
+                display: flex;
+                flex-direction: column;
+                text-align: right;
+                position: sticky; 
+                top: 100px;      
+            }
+
+            body[dir="ltr"] .main-page-summary { text-align: left; }
+            .main-page-summary h2 {
+                font-size: 2rem;
+                color: var(--primary-color);
+            }
+            .main-page-summary p {
+                line-height: 1.8;
+                font-size: 1.1rem;
+                color: var(--text-muted-color);
+            }
+            .details-container {
+                padding: 20px 0;
+            }
+        }
+        
+        /* --- MODIFICATION START: LiCOD Glass Reflection & Shimmer --- */
+        .image-strip {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px var(--shadow-color);
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden; /* Important for shimmer effect */
+            -webkit-box-reflect: below 5px linear-gradient(to bottom, transparent 40%, rgba(0, 0, 0, 0.15));
+        }
+        .image-strip::before { /* Shimmer effect */
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -75%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shimmer-animation 5s infinite linear;
+        }
+        @keyframes shimmer-animation {
+            100% {
+                left: 125%;
+            }
+        }
+        /* --- MODIFICATION END --- */
+
+        .image-strip img {
+            width: 100%;
+            height: auto;
+            display: block;
+            pointer-events: none;
+        }
+        .details-container {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        /* --- MODIFICATION START: "Buy Now" Button Style --- */
+        #view-details-btn,
+        #view-details-btn-mobile {
+            background: linear-gradient(45deg, var(--primary-color), color-mix(in srgb, var(--primary-color) 70%, var(--warning-color)));
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 2px solid color-mix(in srgb, var(--primary-color) 60%, transparent);
+            color: #fff;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            animation: pulse-glow 3s infinite ease-in-out;
+            transform-style: preserve-3d;
+        }
+        #view-details-btn:hover,
+        #view-details-btn-mobile:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 0 15px var(--primary-color), 0 0 25px var(--primary-color), 0 10px 25px rgba(0,0,0,0.2);
+            border-color: var(--primary-color);
+            color: #fff;
+            opacity: 1;
+        }
+        /* --- MODIFICATION END --- */
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 5px color-mix(in srgb, var(--primary-color) 50%, transparent); }
+            50% { box-shadow: 0 0 20px color-mix(in srgb, var(--primary-color) 80%, transparent); }
+            100% { box-shadow: 0 0 5px color-mix(in srgb, var(--primary-color) 50%, transparent); }
+        }
+
+
+        #details-page-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .details-card {
+            background: var(--surface-color);
+            backdrop-filter: blur(15px) saturate(180%); -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border: 1px solid var(--border-color);
+            padding: 25px; border-radius: var(--border-radius); box-shadow: 0 5px 25px var(--shadow-color);
+            display: flex; flex-direction: column;
+        }
+        .details-header {
+            display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px;
+        }
+        .details-header h2 { margin: 0; color: var(--primary-color); }
+        
+        .details-body {
+            display: flex; 
+            flex-direction: column; 
+            gap: 30px;
+        }
+
+        .product-gallery { display: flex; flex-direction: column; gap: 10px; }
+        .product-gallery .main-image { position: relative; cursor: pointer; }
+        .product-gallery .main-image img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-color); display: block; }
+        .product-gallery .main-image::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(0,0,0,0.3);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-zoom-in"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="17.65" y2="17.65"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+        }
+        .product-gallery .main-image:hover::after { opacity: 1; }
+
+        .product-gallery .thumbnails { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; }
+        .product-gallery .thumbnails img { width: 100%; border-radius: 5px; cursor: pointer; border: 2px solid transparent; transition: border-color var(--transition-speed); }
+        .product-gallery .thumbnails img:hover, .product-gallery .thumbnails img.active { border-color: var(--primary-color); }
+        .product-details h2 { margin-top: 0; }
+        .product-details .description-section { margin-bottom: 20px; }
+        .product-details .description-section h3 { font-size: 1.3rem; color: var(--primary-color); border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 15px; }
+        .product-details .description-section p { line-height: 1.7; }
+        .product-details .action-btn { margin-top: 5px; margin-bottom: 15px; width: 100%; text-align: center; }
+        .product-details .buy-now-btn-container { margin-top: 25px; }
+        .btn.btn-success { background-color: var(--success-color); }
+        #buy-now-btn {
+            background: linear-gradient(45deg, var(--success-color), #20c997);
+            font-size: 1.2rem;
+            padding: 15px 25px;
+        }
+
+
+        /**********************************************************************************************************/
+        /*                                                                                                        */
+        /*                    STYLESHEET SECTION 3: MODALS, SETTINGS & RESPONSIVENESS                           */
+        /*                                                                                                        */
+        /**********************************************************************************************************/
+        .settings-view-container, .modal-overlay, .custom-alert-overlay {
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             height: 100%;
+             display: none;
+             align-items: center;
+             justify-content: center;
+             z-index: 1999;
+             background-color: rgba(0,0,0,0.5);
+             backdrop-filter: blur(5px);
+             -webkit-backdrop-filter: blur(5px);
+        }
+        .modal-overlay { z-index: 2000; }
+        .custom-alert-overlay { z-index: 3000; }
+
+        .modal-content, .custom-alert-content {
+            background: var(--surface-color);
+            backdrop-filter: blur(15px) saturate(180%); -webkit-backdrop-filter: blur(15px) saturate(180%);
+            border: 1px solid var(--border-color);
+            padding: 25px; border-radius: var(--border-radius); box-shadow: 0 5px 25px var(--shadow-color);
+            width: 90%;
+            position: relative; overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .modal-content { max-width: 800px; max-height: 90vh; }
+        .custom-alert-content { max-width: 400px; text-align: center; }
+        
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 15px; margin-bottom: 15px; }
+        .modal-header h2 { margin: 0; color: var(--primary-color); }
+        .modal-close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted-color); }
+        .modal-body { overflow-y: auto; overflow-x: hidden; padding: 10px; }
+        .modal-footer { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--border-color); text-align: right; }
+        body[dir="rtl"] .modal-footer { text-align: left; }
+
+        #image-zoom-modal { z-index: 2500; }
+        .image-zoom-content {
+            width: auto; height: auto; max-width: 90vw; max-height: 90vh;
+            padding: 10px;
+        }
+        .image-zoom-content img {
+            width: 100%; height: 100%; object-fit: contain;
+        }
+        #image-zoom-close-btn {
+            position: absolute; top: 15px; right: 20px; z-index: 2501;
+            color: white; text-shadow: 0 1px 5px black; font-size: 2.5rem;
+        }
+        body[dir="rtl"] #image-zoom-close-btn {
+            right: auto; left: 20px;
+        }
+
+        #custom-alert-message { margin: 20px 0; font-size: 1.1rem; }
+        
+        #about-modal-body { text-align: center; }
+        #about-modal-body .profile-pic { width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--primary-color); margin-bottom: 15px; }
+        #about-modal-body h3 { color: var(--primary-color); margin-bottom: 5px; font-size: 1.6rem; }
+        #about-modal-body h4 { font-size: 1.2rem; color: var(--text-muted-color); margin-top: 0; margin-bottom: 20px; }
+        #about-modal-body .info-section { margin: 25px 0; }
+        #about-modal-body .info-section h5 { font-size: 1rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted-color); border-bottom: 1px solid var(--border-color); padding-bottom: 5px; margin-bottom: 10px; }
+        #about-modal-body p { margin: 5px 0; line-height: 1.6; }
+        #about-modal-body .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-top: 15px; }
+        #about-modal-body .project-card { background: var(--surface-secondary-color); padding: 15px; border-radius: 12px; }
+        #about-modal-body .project-card img { max-width: 100%; height: auto; border-radius: 5px; }
+        #about-modal-body .certs-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 20px; margin-top: 15px; }
+        #about-modal-body .certs-grid img { max-height: 60px; width: auto; filter: grayscale(50%); opacity: 0.8; transition: all 0.3s ease; }
+        #about-modal-body .certs-grid img:hover { filter: none; opacity: 1; transform: scale(1.1); }
+
+        .social-card { max-width: 250px; margin: 20px auto 0 auto; border-radius: var(--border-radius); padding: 20px; background-color: var(--surface-secondary-color); box-shadow: 0 5px 20px var(--shadow-color); border: 1px solid var(--border-color); backdrop-filter: blur(5px); }
+        .social-card .profileimage img { border-radius: 50%; width: 100px; height: 100px; object-fit: cover; }
+        .social-card .Name { color: var(--text-color); font-size: 1.2rem; margin-top: 5px; font-weight: bold; }
+        .social-card .socialbar { background-color: var(--bg-color); border-radius: 3em; width: 90%; padding: 14px; margin-top: 15px; display: flex; justify-content: space-around; align-items: center; box-shadow: inset 2px 2px 5px color-mix(in srgb, var(--shadow-color) 50%, transparent), inset -2px -2px 5px color-mix(in srgb, var(--border-color) 50%, transparent); }
+        .social-card .socialbar a { transition: 0.4s; color: var(--text-muted-color); text-decoration: none; }
+        .social-card .socialbar a svg { width: 18px; height: 18px; }
+        #facebook:hover { color: #3b5998; } #instagram:hover { color: #d62976; } #whatsapp:hover { color: #25d366; } #telegram:hover { color: #0088cc; } #youtube:hover { color: #ff0000; }
+        
+        /* --- MODIFICATION START: Responsive Settings Page --- */
+        .settings-view-container {
+            padding: 20px; /* Add padding to prevent card from touching edges */
+        }
+        .settings-card {
+            background-color: var(--surface-color);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 5px 25px var(--shadow-color);
+            width: 100%; /* Use full width of padded container */
+            max-width: 900px; /* Max width for desktop */
+            margin: 0 auto;
+            max-height: 90vh; /* Set a max height relative to viewport */
+            overflow-y: auto; /* Allow vertical scrolling if content overflows */
+        }
+        /* --- MODIFICATION END --- */
+
+        .settings-section { margin-bottom: 30px; text-align: left; }
+        body[dir="rtl"] .settings-section { text-align: right; }
+        .settings-section h3 { font-size: 1.5rem; color: var(--primary-color); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; margin-bottom: 20px; }
+        .setting-item { display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px; gap: 20px; flex-wrap: wrap; }
+        .setting-item label { font-size: 1.1rem; }
+        .settings-section .info-text { font-size: 0.9em; color: var(--text-muted-color); margin-top: 10px; }
+        .reset-settings-btn { background-color: var(--secondary-color); color: white; border: none; padding: 10px 20px; border-radius: 12px; cursor: pointer; transition: background-color var(--transition-speed); font-family: 'Cairo', sans-serif; font-weight: bold; }
+        .reset-settings-btn:hover { background-color: #dc3545; }
+        .setting-item .switch { position: relative; display: inline-block; width: 60px; height: 34px; flex-shrink: 0; }
+        .setting-item .switch input { opacity: 0; width: 0; height: 0; }
+        .setting-item .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; transition: .4s; border-radius: 34px; }
+        .setting-item .slider:before { position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        .setting-item input:checked + .slider { background-color: var(--primary-color); }
+        .setting-item input:checked + .slider:before { transform: translateX(26px); }
+        .setting-item input[type="color"] { -webkit-appearance: none; -moz-appearance: none; appearance: none; width: 50px; height: 30px; background-color: transparent; border: 1px solid var(--border-color); border-radius: 5px; cursor: pointer; padding: 0; }
+        .setting-item input[type="color"]::-webkit-color-swatch { border-radius: 4px; border: none; }
+        .setting-item input[type="color"]::-moz-color-swatch { border-radius: 4px; border: none; }
+        
+        /* --- MODIFICATION START: Responsive Gradient Controls --- */
+        .gradient-controls {
+            display: grid;
+            gap: 25px;
+            grid-template-columns: 1fr; /* Default to one column for mobile */
+        }
+        @media (min-width: 600px) {
+            .gradient-controls {
+                grid-template-columns: 1fr 1fr; /* Two columns for tablets and up */
+            }
+        }
+        /* --- MODIFICATION END --- */
+
+        .gradient-mode-group h4 { margin-top: 0; margin-bottom: 15px; color: var(--text-muted-color); }
+
+        @media (max-width: 991px) {
+             .image-strip { display: flex; }
+        }
+        @media (max-width: 768px) {
+            .header-container { margin-top: 10px; }
+            .app-header { flex-direction: column; gap: 15px; }
+            .app-controls { margin-inline-start: 0; }
+        }
+
+        #page-footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+            background-color: var(--surface-secondary-color);
+            border-top: 1px solid var(--border-color);
+        }
+        #page-footer a {
+            color: var(--text-muted-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color var(--transition-speed);
+        }
+        #page-footer a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* --- MODIFICATION START: Scroll to Bottom Button --- */
+        #scroll-to-bottom-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            z-index: 999;
+            background: var(--surface-color);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            box-shadow: 0 4px 15px var(--shadow-color);
+            width: 45px;
+            height: 45px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.4s, visibility 0.4s, transform 0.4s ease;
+            cursor: pointer;
+        }
+
+        body[dir="rtl"] #scroll-to-bottom-btn {
+            right: auto;
+            left: 25px;
+        }
+
+        #scroll-to-bottom-btn.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        #scroll-to-bottom-btn:hover {
+             transform: translateY(-2px) rotate(10deg) !important;
+             border-color: var(--primary-color);
+             color: var(--primary-color);
+        }
+        /* --- MODIFICATION END --- */
+
+
+        /* Scrollbar styles */
+        ::-webkit-scrollbar { width: 12px; height: 12px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background-color: color-mix(in srgb, var(--primary-color) 70%, transparent); border-radius: 12px; border: 2px solid var(--bg-color); }
+        ::-webkit-scrollbar-thumb:hover { background-color: var(--primary-color); }
+    </style>
+</head>
+<body class="dark-mode">
+
+    <header class="header-container">
+        <div class="app-header">
+            <h1 class="app-brand">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgPrwtwLHi_JNG9U0GbcxTdw25JMG0NtiCGbpsoYAy79iYur6AfizNmi9vcnKq0atIu2FTX04B8yWm7-DXj19th8IdAS-QnbzRzToiGZmB8F1FKJETogrjPqM2Kir-XUn9iEMoAojywE6r4atubgNDRILB-MSzMhAdnAbVZjFx9s8uX8OlK-7SMoBa8ooio/s1360/Asset%202%20copy.png" alt="Logo">
+                <span>NOTEBOOK D1</span>
+            </h1>
+            <div class="app-controls">
+                <div class="language-switcher">
+                    <button data-lang="ar" class="active">AR</button>
+                    <button data-lang="en">EN</button>
+                    <button data-lang="zh">ZH</button>
+                </div>
+
+                <div class="services-switcher">
+                    <button id="services-toggle-btn" class="control-btn" title="خدماتنا الأخرى">
+                        <i data-feather="grid"></i>
+                    </button>
+                    <div id="services-dropdown" class="services-switcher-dropdown">
+                        <a href="https://www.zg-ziad-gamal.com/p/zgpt.html" target="_blank" rel="noopener noreferrer"><i data-feather="message-square"></i><span>ZGPT</span></a>
+                        <a href="https://www.zg-ziad-gamal.com/p/zg-doc.html" target="_blank" rel="noopener noreferrer"><i data-feather="file-text"></i><span>ZG DOC</span></a>
+                        <a href="https://www.zg-ziad-gamal.com/p/zg-slide.html" target="_blank" rel="noopener noreferrer"><i data-feather="layout"></i><span>ZG SLIDE</span></a>
+                        <a href="https://www.zg-ziad-gamal.com/p/zg-converter.html" target="_blank" rel="noopener noreferrer"><i data-feather="refresh-cw"></i><span>ZG CONVERTER</span></a>
+                        <a href="https://www.zg-ziad-gamal.com/p/zg-studio-root-primary-color-007bff_20.html" target="_blank" rel="noopener noreferrer"><i data-feather="image"></i><span>ZG PHOTO</span></a>
+                        <a href="https://www.zg-ziad-gamال.com/p/zg-video.html" target="_blank" rel="noopener noreferrer"><i data-feather="film"></i><span>ZG VIDEO</span></a>
+                    </div>
+                </div>
+
+                <button id="about-toggle-btn" class="control-btn" data-translate-title="about_title">
+                    <i data-feather="info"></i>
+                </button>
+                <button id="settings-toggle-btn" class="control-btn" data-translate-title="settings_title">
+                    <i data-feather="settings"></i>
+                </button>
+                <button class="control-btn theme-toggle" data-translate-title="toggle_theme">
+                    <i data-feather="sun" class="icon-sun"></i>
+                    <i data-feather="moon" class="icon-moon"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-page" class="main-container">
+        <div class="main-page-grid">
+            <div class="image-strip">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhYM_w8Q60QvjVDtL10JHWrOoUhZ4PHYfzELr5477igolQvOBLPj51vJC5pnNjGVrwk8wPzSe3FYrh2N7H6is8_GIHRfrvR4eXbzvDCnusfLKi9t2HNmj409xhQaotuh4oWSs4vEwHX65maUc1uzPhsWLnL4QanaecFNbyw9zSmghpqjP-OkrtjtVJIxxHR/s4096/Picsart_25-10-17_13-28-12-902_014900.png" alt="Page Section 1">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0vjgGtcimDbm_aOMDcyYLdFKBiee62IrTRqe8jaeDmoDW1NGJPyqvW3-wGQHN8dkJVr-q1jGWndHM0gMcqgTd8woMde0gWoRd-sNx_l9IioThz7OakNlwf2-5QLos3dnZqBrMvECb2Z5KsLGHbkJgJLPJLiUrtc0hbBGTV_qJG24eq0g7q8ExVbe8t6pk/s4096/Picsart_25-10-17_13-42-12-741_014319.png" alt="Page Section 2">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiRXNV4ZG1OGeQwwZ_wfm2WKpbRqSYX2_58ljxFyH87XX8Eih4daEQwYPacvp-uT9xZlaLtEpEzQMfjOp_nMD1mkXIU-USmQp3vxS9qMq3SEBcmaBefnxx2-tZQQbe-CyUzvY1NV-0yWwZjotunLVbV-RHgRNAZ1HOBGkQ_SVTHyLYF7GRSTWFQH6scclUM/s4096/Picsart_25-10-17_13-40-22-589_014554.png" alt="Page Section 3">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgaG5Shp9fKbBGiim4P7_3V6pHN5ouSvhcMBGm8HkzcKHIj4R4d-KsRGWe7NO5kN3nfJWqgfWKjqH-zVCiG_u5EkIDuetfRucWrpZzkubx5Yo7-hZDJsOyOLbYLldkrFuxx6Y00tOyuhypsMfnebe2Q5ZR4S1UTd2LSN3ZFk8_Kpe6TTh2uXq2pWQiECWEC/s4096/Picsart_25-10-17_13-41-38-781_014441.png" alt="Page Section 4">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjdHTVTTSCs2PhspjLZKIuEfq6euWzf6nEtMYUdDOQjsBut6EAOrQ00VJvguxURY_lJe6esUnxToJzqhORJT1JsjqQcD0bksJESOw2D3Zq8vzk-Z_HjaEER96agY4zHDSLAva42i7yyDJXV4JVgxWQI6rZcLzL4FLYP5WtwHTrVLB3ho80tSyjHVAd-GI7q/s4096/Picsart_25-10-17_13-18-32-788_015229.jpg" alt="Page Section 5">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg-YO-XqHUTqWLD7eQ29TYZa_fgSo7XVsrCp2_1iNYJza9CpXQkCPWsutX_XZGyqQMOiWGTWJgjx4EDN3ED_IMymRuSOUWDiTysdnSBhbd-Mqmolv-S6QvJg_Vu97sj23w6tub5rX8Iw0dzV0SFWKEfXvlZg0ZceY5cvH5C7wB9GIdB8BixaoFsq9_9PabB/s4096/Picsart_25-10-17_13-38-52-035_014728.png" alt="Page Section 6">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhw7V2iWHQiPOQtKyIr3P5zRup0IVyfAug1K1Fa4hhnDqmf8y2ZDaB05T4pqNL0gDgUGR7bn5Kb3hPyqGoIln-m9_NX7Jeqqe6amlxzX1UdQLPIO11lO3Lv88QIZVZInFtF1ePSeyX7uJo3hP_nX7Tu1I_oAATGdP3jLL9ZOAWXDmz6DE_fflWtanuenAe/s4090/Picsart_25-10-17_13-16-32-458_015309.png" alt="Page Section 7">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjQyYJbROJJHHAHSaZ4yRfQGhwfmUlQgAM0R-o10gRN96qScceQFEj-132wLWy_KZFflzTWPJf3E17EfuAnOaDexuodhdMzkV11ieq6xn5srv8bwGNHZ6sLoWe7vSWHR398nF-3Z0yrGg302OTvjtPnW2BnFh3Ky_bkWzCAyZ4nMiMwKVL_5yAIetyTlkTY/s4088/Picsart_25-10-17_13-19-50-392_015045.png" alt="Page Section 8">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnO2rdn2xN6x_Y5bxh6GU31g8D519P96MRiYFT-KJ7-1EbDeZU2WZ9PsTLNKkgVR-8X48BAP9mRk_yv0GMcFSxF2OI9jduehJbT3EXOsSqx654oM9QWdGyHqxs9q66q_FFYz5le4owael3f3KciAeI1n-lG22DTdVEI0LZ-kZ-5Su2RCgOI4Av0nY-rgl1/s3863/Picsart_25-10-17_13-14-46-252_015542.png" alt="Page Section 9">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjJKxaligQtn6toYUPMNrSypy5lHREozk3s3rhyphenhyphenaNZD6QFSt2pcwPpY447nqtLQWwhRfYOderOVdGuLa4ZPeLf5ddx5v-94auzxNzBPdiLg0OnxTtML495ZMICTFKBuN09AXDaxj4ASwIwSdCSlsK9BVagaDPCOkZjniiNhB0RLRqSk3edDOu1ktuq8P6zB/s4096/Picsart_25-10-17_13-13-42-513_015620.png" alt="Page Section 10">
+            </div>
+
+            <div class="main-page-summary">
+                 <h2 data-translate-key="desc_laptop_title">🚀✨ الـ ZG NOTEBOOK D1</h2>
+                 <p data-translate-key="desc_laptop_p1">أول لابتوب مصري 🇪🇬 بذكاء اصطناعي ونظام تشغيل ثلاثي من ZG TECHNOLOGY 💻</p>
+                 <p data-translate-key="desc_laptop_p2">الجهاز يجمع بين الأداء العالي والتصميم العصري، ويقدم لك تجربة جديدة تمامًا من خلال نظام ZG OS الذي يشغّل تطبيقات Windows وAndroid وLinux في وقت واحد! 🔥</p>
+                 <p data-translate-key="desc_os_p1">نظام تشغيل مصري بالكامل تم تطويره ليوفر تجربة ذكية وسلسة تجمع بين السرعة والأمان والذكاء. يدعم تشغيل تطبيقات Windows وAndroid وLinux في وقت واحد داخل بيئة واحدة موحدة.</p>
+                 <div class="details-container">
+                    <button id="view-details-btn" class="btn" data-translate-key="view_details_btn">شراء الان</button>
+                </div>
+            </div>
+            
+            <div class="details-container" id="mobile-details-container">
+                 <button id="view-details-btn-mobile" class="btn" data-translate-key="view_details_btn">شراء الان</button>
+            </div>
+        </div>
+    </main>
+
+    <div id="details-page-container" class="hidden">
+        <div class="details-card">
+            <div class="details-header">
+                <h2 data-translate-key="product_title">ZG NOTEBOOK D1</h2>
+                <button id="details-page-close-btn" class="control-btn" style="transform: none;"><i data-feather="x"></i></button>
+            </div>
+            <div class="details-body">
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUsoU1nCyjxyfGs2GdLBWTzYEUHwSrsh2ZGoErtkJYH2kV4YKDA2HHDXyYAp_SHK-OiIEC6rWR2vzbCa5gbo81m9eOad2dusXjDI5GiMKSPxjgS7XRzEkA-wmoCwQKsCqskoth6o8RK_YzYEB6EQsrkDVQg_lOttmgPqUCeyHh3RXmqdtYysA1kjldJdBw/s1280/WhatsApp%20Image%202025-10-17%20at%203.38.31%20PM.jpeg" alt="Product Image 1">
+                    </div>
+                    <div class="thumbnails">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhUsoU1nCyjxyfGs2GdLBWTzYEUHwSrsh2ZGoErtkJYH2kV4YKDA2HHDXyYAp_SHK-OiIEC6rWR2vzbCa5gbo81m9eOad2dusXjDI5GiMKSPxjgS7XRzEkA-wmoCwQKsCqskoth6o8RK_YzYEB6EQsrkDVQg_lOttmgPqUCeyHh3RXmqdtYysA1kjldJdBw/s1280/WhatsApp%20Image%202025-10-17%20at%203.38.31%20PM.jpeg" alt="Product Thumbnail 1" class="active">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHPR330GsAL_A4ip7goxidHgbxKQiU3mhq7IW_A7Smy8a4niZLkIj-hPcwc8d13kbGn22iHT01OeMWab3JWY01ZSx-z1NBb5Lf18w-At4EjkwG6TCf7aOU9pLEGuR7CE5EhSyLrBC_9P-k43mw2SHgxu4_7qmCUpCKkF_oA4SkRMhWmPmb48Ludk84FDja/s1280/WhatsApp%20Image%202025-10-17%20at%203.38.31%20PM%20(1).jpeg" alt="Product Thumbnail 2">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcURd2g37_G0UMPFKGldTt571JzE7XDzs_d1axpo4M63nu-8krj5nXtwZXTfXmpzz0cZRLTm2KQWmGw-wBDvLXnjaz2B1uzgRnts_KZaf5OLBpmIBnq1qM9R2eNGCO3TzOsxbp4vN-vBZQTZGi4AVQuLZC1NPEgBLP7uBS891KHdQtFoASBNRwUFftoNRS/s1280/WhatsApp%20Image%202025-10-17%20at%203.38.32%20PM.jpeg" alt="Product Thumbnail 3">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgEsn9VnkoGPxBJav4kJOig7mQoWd4ryA8tbQsZzA_t74eZfX9N8O0l03vyemTdwggI8tQlibyiyx7FE5KCmMduG4yrGa8EoRtxlIPS7ckleUA2ScIONawnbhWV3KK6IkPf2P9tMMpUzoIwtFHluxk_hqL4Mg8IlPR1cqx5_uDgpK_dr5y2J3rxFMVSRaUk/s1280/WhatsApp%20Image%202025-10-17%20at%203.38.32%20PM%20(1).jpeg" alt="Product Thumbnail 4">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDCJ8Ia8p66E9_QsyNsixY1bhG2VlsehMSJjSlVltOJHqKVdS2a623hvPRwDDUvRXhKQhNWRFtCxqHyN2xCKoBozmmXynqxwGA9clLxnc0274NZAXyYIIii29bOot2ChariMtdt6OoQl26DfDHExtiukWF64byH-XaA-vciENMLZsFMo5oUv73lM_dHoG0/s1280/WhatsApp%20Image%202025-10-17%20at%203.38.30%20PM.jpeg" alt="Product Thumbnail 5">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjMOFeR6zwB-3ecqCxQAAVpoQYgx6qDgJq3lE8YFqVamjCJgovWALwCICnBT1PwYoQNcFNQHm-CN1V61-Iwp6aEWxTYqWifm2BcHhqOzJC-SAlBp7-gCvcvKX-bNHjTgk__7GOJzIgZh4VwAEiK4qTElDNWT6ODNlbzAuRl001l3nVvUrQ5OEgRlsQ5sclM/s1600/WhatsApp%20Image%202025-10-17%20at%203.41.56%20PM.jpeg" alt="Product Thumbnail 6">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiThx3XKwqFjqDXF5u9LkKw1gLTbEivjT4cQ8tuBYPJbXoqxgjFEl0twM_JQJrsZ9m5lmi_afDayX6jBrKvXdIk0byWrw9HTx2ZFLRx0xi2sBvYu0vediKntFW5qEP-UeUaHlRrZfdbZtSsJLjMlZ-7e_4ura00G6nDo_7Scthxg1q2I4fgNrrEHM3FY0AL/s1280/WhatsApp%20Image%202025-10-03%20at%209.36.30%20AM.jpeg" alt="Product Thumbnail 7">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhDmNvSENmhiDlra9jli7nS4LbwtmO7VwiwFcudPeBm5xfJvnAzu0JlcYPRHPODkweGYcLQhI_gQUCaElhPH5h14BFVBtdzoO8Q38IOia8_TF39ivTG_Lic1tHHr4bzRbEUJy49ccNXH_dapx4xUq-1yqJS53Jg_iD2RVF_Lv0PfwvoS9G1sBHaghvDKVVl/s1280/WhatsApp%20Image%202025-10-03%20at%209.36.30%20AM%20(1).jpeg" alt="Product Thumbnail 8">
+                        <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjW5vcqnkd3VrTOeFsl2FBIbgZLBc5osZ_IoXaBHfjYgkSaL9pdN6X4EGAE8MXwX8-iHYU5BYGZXJDOx03rmZu8QcRRcBugZE4sEpquhE8cKKg3U3c8r4i1_87P40xf9QwecuXuZw57LDjJ2Twed-aYADgTSzGSOa_TSC2yh0yongPKnlFrPS0w6cGjNqjR/s1280/WhatsApp%20Image%202025-10-03%20at%209.36.30%20AM%20(2).jpeg" alt="Product Thumbnail 9">
+                    </div>
+                </div>
+                <div class="product-details">
+                    <div class="description-section"><h3 data-translate-key="desc_vision_title">🇪🇬 رؤية مصر 2030 نحو مصر الرقمية</h3><p data-translate-key="desc_vision_p1">من أجل مستقبل تكنولوجي مصري متكامل يعتمد على الذكاء الاصطناعي والتطوير المحلي. تأتي مبادرة ZG NOTEBOOK D1 لتكون أول خطوة حقيقية نحو تحقيق رؤية مصر في التحول الرقمي الكامل 🇪🇬✨</p></div>
+                    <div class="description-section"><h3 data-translate-key="desc_laptop_title">🚀✨ الـ ZG NOTEBOOK D1</h3><p data-translate-key="desc_laptop_p1">أول لابتوب مصري 🇪🇬 بذكاء اصطناعي ونظام تشغيل ثلاثي من ZG TECHNOLOGY 💻</p><p data-translate-key="desc_laptop_p2">الجهاز بيجمع بين الأداء العالي والتصميم العصري، وبيقدملك تجربة جديدة تمامًا من خلال نظام ZG OS اللي بيشغّل تطبيقات Windows وAndroid وLinux في وقت واحد! 🔥</p><p><b data-translate-key="desc_spec_display_main">📱 الشاشة الرئيسية:</b> <span data-translate-key="desc_spec_display_main_val">15.6 بوصة FHD</span><br><b data-translate-key="desc_spec_display_side">📲 الشاشة الجانبية:</b> <span data-translate-key="desc_spec_display_side_val">7 بوصات للمهام السريعة</span><br><b data-translate-key="desc_spec_battery">⚡ البطارية:</b> <span data-translate-key="desc_spec_battery_val">5400mAh بشحن سريع</span><br><b data-translate-key="desc_spec_cpu">🧠 المعالج:</b> <span data-translate-key="desc_spec_cpu_val">Intel N100 + كرت Intel UHD</span><br><b data-translate-key="desc_spec_ai">🤖 ذكاء اصطناعي مدمج:</b> <span data-translate-key="desc_spec_ai_val">“ZGPT” يساعدك في البرمجة، الترجمة، توليد الصور، والبحث الذكي</span></p></div>
+                    <div class="description-section"><h3 data-translate-key="desc_os_title">💿 نظام التشغيل: ZG OS</h3><p data-translate-key="desc_os_p1">نظام تشغيل مصري بالكامل تم تطويره ليوفر تجربة ذكية وسلسة تجمع بين السرعة والأمان والذكاء. يدعم تشغيل تطبيقات Windows وAndroid وLinux في وقت واحد داخل بيئة واحدة موحدة. واجهة أنيقة وسهلة الاستخدام مع مساعد ذكي مدمج، ونظام حماية متكامل يعتمد على الذكاء الاصطناعي لمراقبة الأداء وتبريد النظام ذاتيًا 🔐⚙️ كما يدعم النظام تقنيات LiCOD Glass لعرض المحتوى ثلاثي الأبعاد والتصميم الاحترافي.</p></div>
+                    <div class="description-section"><h3 data-translate-key="desc_zgpt_title">🤖 ZGPT</h3><p data-translate-key="desc_zgpt_p1">موديل ذكاء اصطناعي يعمل بواسطة ZG SERVER المصري. يتميز بقدرات متقدمة تشمل: توليد الصور باحترافية عالية 🎨، كتابة الأكواد بلغات البرمجة المختلفة (Python، C++، HTML، JavaScript والمزيد) 💻، إجراء بحوث دقيقة وتحليل البيانات بسرعة ⚙️، دعم التفاعل الصوتي والنصي باللغة العربية والإنجليزية.</p><a class="btn action-btn" data-translate-key="device_only_btn" style="background-color: var(--secondary-color); cursor: default;"><i data-feather="cpu"></i><span data-translate-key="device_only_btn">متاح في الجهاز فقط</span></a></div>
+                    <div class="description-section"><h3 data-translate-key="desc_doc_title">📄 ZG DOC</h3><p data-translate-key="desc_doc_p1">بديل مصري متطور لبرنامج Microsoft Word. يوفر أدوات كتابة وتنسيق احترافية، ويدعم الأوامر الصوتية والتصحيح التلقائي بالذكاء الاصطناعي. يتيح إنشاء التقارير، الترجمة الفورية، وتوليد المستندات الذكية بسرعة وسهولة. كما يدعم تصميم LiCOD Glass لعرض النصوص والمؤثرات بشكل ثلاثي الأبعاد.</p><a href="https://www.zg-ziad-gamal.com/p/zg-doc.html" target="_blank" rel="noopener noreferrer" class="btn action-btn"><i data-feather="file-text"></i><span data-translate-key="try_now_btn">يمكنك التجربة الآن</span></a></div>
+                    <div class="description-section"><h3 data-translate-key="desc_slide_title">🎞️ ZG SLIDE</h3><p data-translate-key="desc_slide_p1">بديل متكامل لبرامج PowerPoint. يسمح بإنشاء عروض تقديمية تفاعلية باستخدام الأوامر الصوتية أو النصية. يضيف مؤثرات تلقائية ذكية ويتيح دمج الفيديو والصور بتصميم احترافي. يدعم كذلك عرض الشرائح بتقنية LiCOD Glass لزيادة التأثير البصري.</p><a href="https://www.zg-ziad-gamal.com/p/zg-slide.html" target="_blank" rel="noopener noreferrer" class="btn action-btn"><i data-feather="layout"></i><span data-translate-key="try_now_btn">يمكنك التجربة الآن</span></a></div>
+                    <div class="description-section"><h3 data-translate-key="desc_converter_title">🔁 ZG CONVERTER</h3><p data-translate-key="desc_converter_p1">أداة ذكية لتحويل الملفات بين الصيغ المختلفة (صور، فيديو، صوت، مستندات). تستخدم خوارزميات ضغط ذكية للحفاظ على الجودة وتقليل الحجم، مع واجهة حديثة تدعم LiCOD Glass.</p><a href="https://www.zg-ziad-gamal.com/p/zg-converter.html" target="_blank" rel="noopener noreferrer" class="btn action-btn"><i data-feather="refresh-cw"></i><span data-translate-key="try_now_btn">يمكنك التجربة الآن</span></a></div>
+                    <div class="description-section"><h3 data-translate-key="desc_photo_title">🖼️ ZG PHOTO</h3><p data-translate-key="desc_photo_p1">برنامج تحرير صور احترافي يعمل بالذكاء الاصطناعي. يتيح إزالة الخلفيات، تعديل الإضاءة، وتحسين الصور بنقرة واحدة، مع دعم الفلاتر الذكية والتصميم ثلاثي الأبعاد.</p><a href="https://www.zg-ziad-gamal.com/p/zg-studio-root-primary-color-007bff_20.html" target="_blank" rel="noopener noreferrer" class="btn action-btn"><i data-feather="image"></i><span data-translate-key="try_now_btn">يمكنك التجربة الآن</span></a></div>
+                    <div class="description-section"><h3 data-translate-key="desc_video_title">🎬 ZG VIDEO</h3><p data-translate-key="desc_video_p1">منصة تحرير فيديوهات متكاملة تدعم المونتاج، المؤثرات، الترجمة التلقائية، وتحويل الصوت إلى نص والعكس. توفر أدوات ذكية لتوليد الفيديوهات بجودة 4K مع دعم LiCO Glass لتصميم بصري احترافي.</p><a href="https://www.zg-ziad-gamal.com/p/zg-video.html" target="_blank" rel="noopener noreferrer" class="btn action-btn"><i data-feather="film"></i><span data-translate-key="try_now_btn">يمكنك التجربة الآن</span></a></div>
+                    <div class="description-section"><h3 data-translate-key="desc_code_title">👨‍💻 ZG CODE</h3><p data-translate-key="desc_code_p1">بيئة تطوير برمجية (IDE) متكاملة مصرية من تطوير ZG TECHNOLOGY، بتوفر أدوات برمجة ذكية ومساعد مدمج بالذكاء الاصطناعي. تدعم كتابة وتشغيل أكثر من 10 لغات برمجة مثل: Python – C++ – Java – HTML – CSS – JavaScript – PHP – C# – SQL – Kotlin وغيرهم.</p><p data-translate-key="desc_code_p2">المميزات: توليد أكواد جاهزة بناءً على الأوامر النصية أو الصوتية. شرح الكود خطوة بخطوة لتسهيل التعلم والتعليم. كشف الأخطاء البرمجية وتصحيحها تلقائيًا. دعم التكامل مع ZGPT لتوليد حلول برمجية ذكية. واجهة احترافية تعتمد على تصميم LiCOD Glass لجعل تجربة البرمجة أكثر وضوحًا وسلاسة.</p><a href="https://www.zg-ziad-gamal.com/p/zg-code.html" target="_blank" rel="noopener noreferrer" class="btn action-btn"><i data-feather="code"></i><span data-translate-key="try_now_btn">يمكنك التجربة الآن</span></a></div>
+                    <div class="description-section"><p data-translate-key="desc_footer_p1">🇪🇬 فكرة مصرية وخطوة قوية نحو مستقبل رقمي مصري يجمع بين الإبداع والذكاء الصناعي. ZG NOTEBOOK D1 — البداية من مصر نحو العالم. 🌍💪</p></div>
+                    <div class="buy-now-btn-container"><button id="buy-now-btn" class="btn btn-success" style="width: 100%;"><i data-feather="shopping-cart"></i><span data-translate-key="buy_now_btn">شراء الآن</span></button></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer id="page-footer">
+        <a href="https://www.zg-ziad-gamal.com" target="_blank" rel="noopener noreferrer">
+            All Right Reserved Copyright © ZG ZIAD GAMAL
+        </a>
+    </footer>
+
+    <!-- SETTINGS VIEW -->
+    <div id="settings-view" class="settings-view-container">
+         <div class="settings-card">
+             <div style="display: flex; justify-content: flex-start; width:100%; margin-bottom: 20px;">
+                <button id="back-from-settings-btn" class="control-btn" data-translate-title="back_to_previous_view" style="transform: none;"><i data-feather="arrow-left"></i></button>
+             </div>
+             <div class="settings-section"> <h3 data-translate-key="settings_appearance_title">المظهر</h3>
+                 <div class="setting-item"> <label for="primary-color-picker" data-translate-key="settings_primary_color">اللون الأساسي</label> <input type="color" id="primary-color-picker" value="#007bff"> </div>
+                 <div class="setting-item"> <label for="animate-bg-toggle" data-translate-key="settings_animate_bg">تحريك الخلفية</label> <label class="switch"> <input type="checkbox" id="animate-bg-toggle" checked> <span class="slider round"></span> </label> </div>
+             </div>
+             <div class="settings-section"> <h3 data-translate-key="settings_gradient_title">ألوان الخلفية المتحركة</h3>
+                 <div class="gradient-controls">
+                     <div class="gradient-mode-group"> <h4 data-translate-key="settings_light_mode">الوضع الفاتح</h4> <div class="setting-item"><label data-translate-key="settings_color_1">اللون 1</label><input type="color" id="gradient-light-1-picker" data-css-var="--gradient-light-1"></div> <div class="setting-item"><label data-translate-key="settings_color_2">اللون 2</label><input type="color" id="gradient-light-2-picker" data-css-var="--gradient-light-2"></div> <div class="setting-item"><label data-translate-key="settings_color_3">اللون 3</label><input type="color" id="gradient-light-3-picker" data-css-var="--gradient-light-3"></div> <div class="setting-item"><label data-translate-key="settings_color_4">اللون 4</label><input type="color" id="gradient-light-4-picker" data-css-var="--gradient-light-4"></div> </div>
+                     <div class="gradient-mode-group"> <h4 data-translate-key="settings_dark_mode">الوضع الداكن</h4> <div class="setting-item"><label data-translate-key="settings_color_1">اللون 1</label><input type="color" id="gradient-dark-1-picker" data-css-var="--gradient-dark-1"></div> <div class="setting-item"><label data-translate-key="settings_color_2">اللون 2</label><input type="color" id="gradient-dark-2-picker" data-css-var="--gradient-dark-2"></div> <div class="setting-item"><label data-translate-key="settings_color_3">اللون 3</label><input type="color" id="gradient-dark-3-picker" data-css-var="--gradient-dark-3"></div> <div class="setting-item"><label data-translate-key="settings_color_4">اللون 4</label><input type="color" id="gradient-dark-4-picker" data-css-var="--gradient-dark-4"></div> </div>
+                 </div>
+             </div>
+             <div class="settings-section"> <h3 data-translate-key="settings_reset_title">إعادة تعيين</h3> <p class="info-text" data-translate-key="settings_reset_desc">إذا حدث خطأ ما، يمكنك إعادة ضبط جميع إعدادات العرض إلى قيمها الافتراضية.</p> <br> <button id="reset-settings-btn" class="reset-settings-btn" data-translate-key="settings_reset_btn">إعادة ضبط كل الإعدادات</button> </div>
+         </div>
+    </div>
+
+    <!-- ABOUT MODAL -->
+    <div id="about-modal-overlay" class="modal-overlay">
+        <div class="modal-content animate__animated animate__fadeIn">
+            <div class="modal-header">
+                <h2 data-translate-key="about_modal_title">حول المطور</h2>
+                <button id="about-modal-close-btn" class="modal-close-btn">&times;</button>
+            </div>
+            <div id="about-modal-body" class="modal-body">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiY8msPmxWaVYd-R35MDAS-7GnZhFFVjdU9SGXu2Ip53tU_LW7FYAvbaN7wQLj3tgTUuPIpxrXTfj1xkhe0rMk8EKzd5lqD419nvrj7R3TGlu0gTngDS3YUzHWDR3WB_djZkj1X635zwlkTw51ygun3-7h9UeMHiuvk1-GQ0djow_ViDR11lqn2x3K33xK8/s320/502463702_2856417251209619_8434838307459497445_n.jpg" alt="Ziad Gamal" class="profile-pic">
+                <h3 data-translate-key="about_name">زياد جمال شوقي محمد محمد يوسف</h3><h4 data-translate-key="about_dob">تاريخ الميلاد: 23/1/2003</h4>
+                <div class="info-section"><h5 data-translate-key="about_skills_title">القدرات</h5><p data-translate-key="about_skill_1">إنشاء وتطوير مواقع الويب.</p><p data-translate-key="about_skill_2">إنتاج فيديوهات موشن جرافيك مع تعليق صوتي بلهجات متعددة.</p><p data-translate-key="about_skill_3">تصميم برامج اندرويد و برامج للكمبيوتر مثل ZG ZEZO APPS و ZGPT وغيرها.</p></div>
+                <div class="info-section"><h5 data-translate-key="about_experience_title">أبرز الأعمال</h5><p data-translate-key="about_exp_1">العمل مع شركة الدار العربي السعودية (19/5/2019).</p><p data-translate-key="about_exp_2">المشاركة في مشروع القرآن العظيم وتطوير برامج للأندرويد والآيفون.</p><p data-translate-key="about_exp_3">تصميم صور لـ GAMES 2EGYPT.</p><p data-translate-key="about_exp_5">أحد المشاركين في مشاريع شركة Huawei.</p></div>
+                <div class="info-section"><h5 data-translate-key="about_projects_title">مشاريعي</h5><div class="projects-grid"><div class="project-card"><a href="https://www.zg-ziad-gamal.com/2022/09/2312023-coming-soon-on-01232023-2023-1.html" target="_blank" rel="noopener noreferrer"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiru3mgkldKe9Vuwg3DrzDvya06O_lh0TJprBCtf_AkhFUzOudLf_JCksoK-jLoneCr8eIBi6apuGHXYqaCTB4FpHnP7nBYncouwr-KbBFiFPcRLacy8IC0-hVIRRI-iA7vLVKAZYFYlQua/w265-h149/Screenshot+2022-04-20+230228.png" alt="Zezo Apps"></a></div><div class="project-card"><a href="https://www.zg-ziad-gamal.com/p/zg-academy.html" target="_blank" rel="noopener noreferrer"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjdgPBuecwmCGT3iLzFRbDS7IZiz0kPvgy2puQfo7atyw0UFVhCNxIORaDX0uR1ZpM2UMc9KAswbUEQECJMMbYdzQKU4U2b77TOYs3gDH0wpMoA7FNnERjMlsWGdot26V-2VE7MnSt-7tD6cbEpgp-rhHh8ER61Q0nCKv0IWt-eUDypPuPJdh1XNvtXJf4/s320/1693185773962.png" alt="ZG ACADEMY"></a></div><div class="project-card"><a href="https://www.zg-ziad-gamal.com/" target="_blank" rel="noopener noreferrer"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjI4-ZVHI7a3W47rg5IssbHBYFa0ISdZHDXi607t139mmGqFAWiFCzm_VtIIr9sjUoki72WF9FCz6uIDx49Mu_e82-3MXI7zUyyGhnZjZ9VSbnjT2mdLHYx9TYU2P1_yVnbC27bUEX3Qs9B63lsjhi84ir2T41lTyfR3OHDZnEuHbjwNN86__0KB2lDjJsg/s320/WhatsApp%20Image%202025-05-30%20at%201.46.14%20PM.png" alt="ZG WEB"></a></div></div></div>
+                <div class="info-section"><h5 data-translate-key="about_certs_title">الشهادات المعتمدة</h5><div class="certs-grid"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjgh5WE5xJh7aRQHuoowFnN9XRDm0JTX2OE0qmB27B4DsScJAAw4HNFJWKfF-FLFcoFaNBX9BP6K8OdGv25ADXYTVzI5Z1W5NwXOItflBeIxHYZJ9otUJDGgzxEl8DoNhyK5-VGqgNyN4oVg4tg3oe0Fd7xQau67us8Rg9E8wreaN7csWJHMmXLJWdZJ3sx/w252-h252/university-of-oxford-badge-logo.png" alt="Oxford"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg5FwgLgDDYFHCjP9gYUlrQOSGgS8I2EoYwOdFREipA_rPuMp-GxsdumuF74QleqcIP2adDlnKmSa03CXPKbhGTbaqb2jchO0kuyTDg8L3gQ2OjDqy0cHV3w-9Gu_-jX9nXj4CVejhs8hyphenhyphenzJgUQWLWW0AOwIoi7l9THGbuyQ5yhNwOoi7MPLzSb0CAh6is/s320/673468.png" alt="Company 1"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjH8CaE20YHoSwd2tDRb2uh3QT9_fhxdGv0pfvRh4qoXw_wr_B6fMJLHF6OSszTD5y2BUSfTkwQx5lw7UMFUiEIsqUqU7i4z203NKC9wcTAYhRf5r4BD1xiMucTqG5vrjYQ25Ap4ITQU57zpqPBYHO2L30VNG7Hq-rdcE65G_bT1iq197_M4EO3kxogf0Q/w168-h168/882726.png" alt="Company 2"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhPycIR_qdGEwozH0r5pKm8SXFBEL1jUi3rl8qFstPkn9P-UXxWEKotMorH5gNSs_uUy0eoqfz71TK_iheKx6BfePKw8TAIy6MWF_9saoAbZSHZYikV0eAx8BREPsvXZZsvZLAn5TrPBf1qFy8r57wMMEOAiRZPamuLPkWSFmXoxZqjcBNcP0iAW-3YDK0/w152-h152/882749.png" alt="Company 3"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiPVXpjGMML7_Qj-2c-a3KOybMzdB9T4SFzYI0hL9EYgvj6WS_7WpIbDX-27y2eGTmNUbWGgGgKqBeWH42XpHQ8GR_UtF8tvl9vKZHQQmuyH7fZQ4lex9Sd-N2URxGrqa8HTbp9Oh5bckOKNUIVxgRiTn9y42QKWgG1mw_wD4te5erdrO3o7YOBVi3i-cE/w211-h211/7611770.png" alt="Company 4"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEioC4aVpzDV0C9WMQk7yiqT75FsA61aj-OiGFrPOgNlEwlNBQl9o5pwLTpuP1MkAPDKxPMphhlXB2g46Ddw3z0IjwBxBsAHlvwCWJkl1wUIzSz9pqjmJ_xrjJEIfnR0yhtlvF7a2Ya7Yx-s_p-d9VDpwxtcy2fxE7p3FNq7eCejabIDEFKv5enHhCMkvQg/w179-h179/amazon-1331550885972433276.png" alt="Amazon"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj3ekp13xqwuXwELEvGxtaFbxdX_E6CNmG2zdElPyqTxtn3HaG-bBNVH8vfvr9Me9AMp1G3OOgfu8iFPws3_qG0j2Zo_SJYpSalIflVaL_cXF3XnVgIXpbSfMrqlvpKtgBDacAJD_5Ng8jg7k9JtogS3BkcirIgBZO0TdvzLWvL7f41zqNXoBKrIdIgX7o/s1600/free-microsoft-1868944-1583108.webp" alt="Microsoft"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0OtMPrjKxPy25LTD3NlXj1lO18LGRphI5HfnvZNysgj4sUhwrFjeq3-ye7Nwk4cl35F65VWYN95KjYT8qm4D9suqENqnt4u3vUXlK1nqcsAuOJ9kz1tr7pNlCJvSg_Hg8KaFjPHZjNogTA4Oqpr1xpiA5MQ45rmd_cpt4NxIKyATVjFNqm4wnlhJU5aaS/w234-h234/882738.png" alt="Company 5"></div></div>
+                <div class="info-section"><h5 data-translate-key="about_contact_title">للتواصل والأعمال</h5><p><strong>Email:</strong> zgzezoapps@gmail.com</p><div class="social-card"><center><div class="profileimage"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgWOkKWcrjfXetBqFUfU6YnHpqUS5xeGP5mcGoGliJbtghkSmBavoXlNipoLf_LFGSjUU2mkZ3FeUotucktqKIVmKj7WekWjFk7NdU_z_ZAnZDyyvdIn2MMvq4D0rbimXcXz5X3ZkCoYcE6ggwt-gRHrX9Iptyb0O6jA3Y8Gwh6a8Ir0f_zlUxJwUaZL05E/s1280/snapedit_1741900259898.png" alt="ZIAD GAMAL" /></div><div class="Name"><p>ZIAD GAMAL</p></div><div class="socialbar"><a id="facebook" href="https://www.facebook.com/ziad.ziad.75641" target="_blank"><svg fill="currentColor" viewBox="0 0 16 16"><path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951z"></path></svg></a><a id="instagram" href="https://www.instagram.com/zg_ziad_gamal/" target="_blank"><svg fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"></path></svg></a><a id="whatsapp" href="https://api.whatsapp.com/send/?phone=201202377778" target="_blank"><svg fill="currentColor" viewBox="0 0 16 16"><path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.05-.084-.182-.133-.38-.232z"></path></svg></a><a id="telegram" href="https://t.me/ZG_ZIAD" target="_blank"><svg fill="currentColor" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z"></path></svg></a><a id="youtube" href="https://www.youtube.com/channel/UCr9pR-04MZErOy96VteNBlQ" target="_blank"><svg fill="currentColor" viewBox="0 0 16 16"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.007 2.007 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.007 2.007 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31.4 31.4 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.007 2.007 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A99.788 99.788 0 0 1 7.858 2h.193zM6.4 5.209v4.818l4.157-2.408L6.4 5.209z"></path></svg></a></div></center></div></div>
+            </div>
+            <div class="modal-footer"><button id="about-modal-close-btn-footer" class="btn btn-secondary" data-translate-key="close">إغلاق</button></div>
+        </div>
+    </div>
+    
+    <!-- CUSTOM ALERT -->
+    <div id="custom-alert-overlay" class="custom-alert-overlay">
+        <div class="custom-alert-content animate__animated animate__fadeIn">
+            <h3 id="custom-alert-title" data-translate-key="buy_now_btn">شراء الآن</h3>
+            <p id="custom-alert-message" data-translate-key="buy_now_alert">سيتوفر الجهاز قريبا</p>
+            <button id="custom-alert-close-btn" class="btn btn-secondary" data-translate-key="close">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div id="image-zoom-modal" class="modal-overlay">
+        <button id="image-zoom-close-btn" class="modal-close-btn">&times;</button>
+        <div class="modal-content image-zoom-content">
+            <img id="zoomed-image" src="" alt="Zoomed Product Image">
+        </div>
+    </div>
+
+    <!-- MODIFICATION: Scroll to Bottom Button -->
+    <button id="scroll-to-bottom-btn" class="control-btn" data-translate-title="scroll_to_bottom_title">
+        <i data-feather="arrow-down"></i>
+    </button>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    // --- Disable Right Click ---
+    document.addEventListener('contextmenu', event => event.preventDefault());
+
+    const body = document.body;
+
+    // --- DOM Elements ---
+    const mainPage = document.getElementById('main-page');
+    const pageFooter = document.getElementById('page-footer');
+    const settingsToggleBtn = document.getElementById('settings-toggle-btn');
+    const settingsView = document.getElementById('settings-view');
+    const aboutToggleBtn = document.getElementById('about-toggle-btn');
+    const aboutModal = document.getElementById('about-modal-overlay');
+    const detailsPageContainer = document.getElementById('details-page-container');
+    const viewDetailsBtn = document.getElementById('view-details-btn');
+    const viewDetailsBtnMobile = document.getElementById('view-details-btn-mobile');
+    const backFromSettingsBtn = document.getElementById('back-from-settings-btn');
+    const primaryColorPicker = document.getElementById('primary-color-picker');
+    const animateBgToggle = document.getElementById('animate-bg-toggle');
+    const gradientPickers = document.querySelectorAll('.gradient-controls input[type="color"]');
+    const resetSettingsBtn = document.getElementById('reset-settings-btn');
+    const aboutModalCloseBtn = document.getElementById('about-modal-close-btn');
+    const aboutModalCloseBtnFooter = document.getElementById('about-modal-close-btn-footer');
+    const detailsPageCloseBtn = document.getElementById('details-page-close-btn');
+    const buyNowBtn = document.getElementById('buy-now-btn');
+    const customAlert = document.getElementById('custom-alert-overlay');
+    const customAlertCloseBtn = document.getElementById('custom-alert-close-btn');
+    const langButtons = document.querySelectorAll('.language-switcher button');
+    const imageZoomModal = document.getElementById('image-zoom-modal');
+    const zoomedImage = document.getElementById('zoomed-image');
+    const imageZoomCloseBtn = document.getElementById('image-zoom-close-btn');
+    const mainImageContainer = document.querySelector('.product-gallery .main-image');
+    const mobileDetailsContainer = document.getElementById('mobile-details-container');
+    const desktopSummary = document.querySelector('.main-page-summary');
+    const scrollToBottomBtn = document.getElementById('scroll-to-bottom-btn'); // New Button
+
+    const setCssVariable = (property, value) => document.documentElement.style.setProperty(property, value);
+    function applyPrimaryColor(color) { setCssVariable('--primary-color', color); primaryColorPicker.value = color; }
+    function applyBackgroundAnimation(isAnimated) { body.classList.toggle('animation-paused', !isAnimated); animateBgToggle.checked = isAnimated; }
+    function applyGradientColor(cssVar, color) { setCssVariable(cssVar, color); const picker = document.querySelector(`input[data-css-var="${cssVar}"]`); if (picker) { picker.value = color; } }
+    function setGlobalTheme(theme) {
+        body.classList.toggle('dark-mode', theme === 'dark');
+        localStorage.setItem('notebook-theme', theme);
+        const savedColor = localStorage.getItem(`notebook-primaryColor-${theme}`);
+        applyPrimaryColor(savedColor || (theme === 'dark' ? '#3b9bff' : '#007bff'));
+    }
+    document.querySelector('.theme-toggle').addEventListener('click', () => {
+        const newTheme = body.classList.contains('dark-mode') ? 'light' : 'dark';
+        setGlobalTheme(newTheme);
+    });
+
+    const translations = {
+        // --- MODIFICATION: Updated button text ---
+        view_details_btn: { en: 'Buy Now', ar: 'شراء الان', zh: '立即购买' },
+        product_title: { en: 'ZG NOTEBOOK D1', ar: 'ZG NOTEBOOK D1', zh: 'ZG 笔记本 D1' },
+        buy_now_btn: { en: 'Buy Now', ar: 'شراء الآن', zh: '立即购买' },
+        buy_now_alert: { en: 'The device will be available soon', ar: 'سيتوفر الجهاز قريبا', zh: '设备即将上市' },
+        try_now_btn: { en: 'Try it Now', ar: 'يمكنك التجربة الآن', zh: '立即体验' },
+        device_only_btn: { en: 'Available on Device Only', ar: 'متاح في الجهاز فقط', zh: '仅在设备上可用' },
+        desc_vision_title: { en: "🇪🇬 Egypt's Vision 2030 Towards a Digital Egypt", ar: '🇪🇬 رؤية مصر 2030 نحو مصر الرقمية', zh: '🇪🇬 埃及2030愿景：迈向数字埃及' },
+        desc_vision_p1: { en: 'For an integrated Egyptian technological future based on artificial intelligence and local development. The ZG NOTEBOOK D1 initiative is the first real step towards achieving Egypt\'s vision of complete digital transformation 🇪🇬✨', ar: 'من أجل مستقبل تكنولوجي مصري متكامل يعتمد على الذكاء الاصطناعي والتطوير المحلي. تأتي مبادرة ZG NOTEBOOK D1 لتكون أول خطوة حقيقية نحو تحقيق رؤية مصر في التحول الرقمي الكامل 🇪🇬✨', zh: '为了一个基于人工智能和本地发展的综合性埃及技术未来。ZG NOTEBOOK D1 计划是实现埃及全面数字化转型愿景的第一个真正步骤 🇪🇬✨' },
+        desc_laptop_title: { en: '🚀✨ The ZG NOTEBOOK D1', ar: '🚀✨ الـ ZG NOTEBOOK D1', zh: '🚀✨ ZG 笔记本 D1' },
+        desc_laptop_p1: { en: 'The first Egyptian laptop 🇪🇬 with artificial intelligence and a triple operating system from ZG TECHNOLOGY 💻', ar: 'أول لابتوب مصري 🇪🇬 بذكاء اصطناعي ونظام تشغيل ثلاثي من ZG TECHNOLOGY 💻', zh: '第一台来自 ZG TECHNOLOGY 的埃及笔记本电脑 🇪🇬，配备人工智能和三重操作系统 💻' },
+        desc_laptop_p2: { en: 'The device combines high performance with a modern design, offering a completely new experience through the ZG OS, which runs Windows, Android, and Linux applications simultaneously! 🔥', ar: 'الجهاز يجمع بين الأداء العالي والتصميم العصري، ويقدم لك تجربة جديدة تمامًا من خلال نظام ZG OS الذي يشغّل تطبيقات Windows وAndroid وLinux في وقت واحد! 🔥', zh: '该设备将高性能与现代设计相结合，通过可同时运行 Windows、Android 和 Linux 应用程序的 ZG OS 提供全新的体验！ 🔥' },
+        desc_spec_display_main: { en: '📱 Main Screen:', ar: '📱 الشاشة الرئيسية:', zh: '📱 主屏幕：' },
+        desc_spec_display_main_val: { en: '15.6-inch FHD', ar: '15.6 بوصة FHD', zh: '15.6英寸全高清' },
+        desc_spec_display_side: { en: '📲 Side Screen:', ar: '📲 الشاشة الجانبية:', zh: '📲 侧屏幕：' },
+        desc_spec_display_side_val: { en: '7-inch for quick tasks', ar: '7 بوصات للمهام السريعة', zh: '7英寸用于快速任务' },
+        desc_spec_battery: { en: '⚡ Battery:', ar: '⚡ البطارية:', zh: '⚡ 电池：' },
+        desc_spec_battery_val: { en: '5400mAh with fast charging', ar: '5400mAh بشحن سريع', zh: '5400mAh，支持快速充电' },
+        desc_spec_cpu: { en: '🧠 Processor:', ar: '🧠 المعالج:', zh: '🧠 处理器：' },
+        desc_spec_cpu_val: { en: 'Intel N100 + Intel UHD Graphics', ar: 'Intel N100 + كرت Intel UHD', zh: '英特尔 N100 + 英特尔超高清显卡' },
+        desc_spec_ai: { en: '🤖 Built-in AI:', ar: '🤖 ذكاء اصطناعي مدمج:', zh: '🤖 内置人工智能：' },
+        desc_spec_ai_val: { en: '"ZGPT" assists with programming, translation, image generation, and smart search', ar: '“ZGPT” يساعدك في البرمجة، الترجمة، توليد الصور، والبحث الذكي', zh: '“ZGPT” 协助编程、翻译、图像生成和智能搜索' },
+        desc_os_title: { en: '💿 Operating System: ZG OS', ar: '💿 نظام التشغيل: ZG OS', zh: '💿 操作系统：ZG OS' },
+        desc_os_p1: { en: 'A fully Egyptian-developed operating system designed to provide a smart, seamless experience combining speed, security, and intelligence. It supports running Windows, Android, and Linux apps simultaneously in a single, unified environment. It features an elegant, user-friendly interface with a built-in smart assistant and an integrated AI-based security system to monitor performance and self-cool the system 🔐⚙️. The system also supports LiCOD Glass technologies for 3D content display and professional design.', ar: 'نظام تشغيل مصري بالكامل تم تطويره ليوفر تجربة ذكية وسلسة تجمع بين السرعة والأمان والذكاء. يدعم تشغيل تطبيقات Windows وAndroid وLinux في وقت واحد داخل بيئة واحدة موحدة. واجهة أنيقة وسهلة الاستخدام مع مساعد ذكي مدمج، ونظام حماية متكامل يعتمد على الذكاء الاصطناعي لمراقبة الأداء وتبريد النظام ذاتيًا 🔐⚙️ كما يدعم النظام تقنيات LiCOD Glass لعرض المحتوى ثلاثي الأبعاد والتصميم الاحترافي.', zh: '一个完全由埃及开发的操作系统，旨在提供集速度、安全和智能于一体的智能无缝体验。它支持在单个统一环境中同时运行 Windows、Android 和 Linux 应用程序。它具有优雅、用户友好的界面，内置智能助手和基于人工智能的集成安全系统，可监控性能并自动冷却系统 🔐⚙️。该系统还支持 LiCOD Glass 技术，用于 3D 内容显示和专业设计。' },
+        desc_zgpt_title: { en: '🤖 ZGPT', ar: '🤖 ZGPT', zh: '🤖 ZGPT' },
+        desc_zgpt_p1: { en: 'An AI model powered by the Egyptian ZG SERVER. It features advanced capabilities including: professional image generation 🎨, writing code in various programming languages (Python, C++, HTML, JavaScript, etc.) 💻, conducting accurate research and data analysis quickly ⚙️, and supporting voice and text interaction in Arabic and English.', ar: 'موديل ذكاء اصطناعي يعمل بواسطة ZG SERVER المصري. يتميز بقدرات متقدمة تشمل: توليد الصور باحترافية عالية 🎨، كتابة الأكواد بلغات البرمجة المختلفة (Python، C++، HTML، JavaScript والمزيد) 💻، إجراء بحوث دقيقة وتحليل البيانات بسرعة ⚙️، دعم التفاعل الصوتي والنصي باللغة العربية والإنجليزية.', zh: '一个由埃及 ZG SERVER 驱动的人工智能模型。它具有先进的功能，包括：专业图像生成 🎨，用各种编程语言（Python、C++、HTML、JavaScript 等）编写代码 💻，快速进行准确的研究和数据分析 ⚙️，并支持阿拉伯语和英语的语音和文本交互。' },
+        desc_doc_title: { en: '📄 ZG DOC', ar: '📄 ZG DOC', zh: '📄 ZG DOC' },
+        desc_doc_p1: { en: 'An advanced Egyptian alternative to Microsoft Word. It provides professional writing and formatting tools, supports voice commands, and features AI-powered auto-correction. It allows for quick and easy report creation, instant translation, and smart document generation. It also supports the LiCOD Glass design for displaying text and effects in 3D.', ar: 'بديل مصري متطور لبرنامج Microsoft Word. يوفر أدوات كتابة وتنسيق احترافية، ويدعم الأوامر الصوتية والتصحيح التلقائي بالذكاء الاصطناعي. يتيح إنشاء التقارير، الترجمة الفورية، وتوليد المستندات الذكية بسرعة وسهولة. كما يدعم تصميم LiCOD Glass لعرض النصوص والمؤثرات بشكل ثلاثي الأبعاد.', zh: '微软 Word 的高级埃及替代品。它提供专业的写作和格式化工具，支持语音命令，并具有人工智能驱动的自动校正功能。它可以快速轻松地创建报告、即时翻译和智能文档生成。它还支持 LiCOD Glass 设计，用于以 3D 形式显示文本和效果。' },
+        desc_slide_title: { en: '🎞️ ZG SLIDE', ar: '🎞️ ZG SLIDE', zh: '🎞️ ZG SLIDE' },
+        desc_slide_p1: { en: 'A complete alternative to PowerPoint. It allows for the creation of interactive presentations using voice or text commands, adds smart automatic effects, and enables professional integration of video and images. It also supports slide display with LiCOD Glass technology for enhanced visual impact.', ar: 'بديل متكامل لبرامج PowerPoint. يسمح بإنشاء عروض تقديمية تفاعلية باستخدام الأوامر الصوتية أو النصية. يضيف مؤثرات تلقائية ذكية ويتيح دمج الفيديو والصور بتصميم احترافي. يدعم كذلك عرض الشرائح بتقنية LiCOD Glass لزيادة التأثير البصري.', zh: 'PowerPoint 的完整替代品。它允许使用语音或文本命令创建交互式演示文稿，添加智能自动效果，并实现视频和图像的专业集成。它还支持使用 LiCOD Glass 技术显示幻灯片以增强视觉效果。' },
+        desc_converter_title: { en: '🔁 ZG CONVERTER', ar: '🔁 ZG CONVERTER', zh: '🔁 ZG CONVERTER' },
+        desc_converter_p1: { en: 'A smart tool for converting files between different formats (images, video, audio, documents). It uses smart compression algorithms to maintain quality and reduce size, with a modern interface that supports LiCOD Glass.', ar: 'أداة ذكية لتحويل الملفات بين الصيغ المختلفة (صور، فيديو، صوت، مستندات). تستخدم خوارزميات ضغط ذكية للحفاظ على الجودة وتقليل الحجم، مع واجهة حديثة تدعم LiCOD Glass.', zh: '一种用于在不同格式（图像、视频、音频、文档）之间转换文件的智能工具。它使用智能压缩算法来保持质量并减小尺寸，并具有支持 LiCOD Glass 的现代界面。' },
+        desc_photo_title: { en: '🖼️ ZG PHOTO', ar: '🖼️ ZG PHOTO', zh: '🖼️ ZG PHOTO' },
+        desc_photo_p1: { en: 'A professional AI-powered photo editing program. It allows for background removal, lighting adjustments, and one-click photo enhancement, with support for smart filters and 3D design.', ar: 'برنامج تحرير صور احترافي يعمل بالذكاء الاصطناعي. يتيح إزالة الخلفيات، تعديل الإضاءة، وتحسين الصور بنقرة واحدة، مع دعم الفلاتر الذكية والتصميم ثلاثي الأبعاد.', zh: '一款专业的人工智能照片编辑程序。它支持背景去除、光照调整和一键式照片增强，并支持智能滤镜和 3D 设计。' },
+        desc_video_title: { en: '🎬 ZG VIDEO', ar: '🎬 ZG VIDEO', zh: '🎬 ZG VIDEO' },
+        desc_video_p1: { en: 'An integrated video editing platform that supports editing, effects, automatic translation, and voice-to-text/text-to-voice conversion. It provides smart tools for generating 4K videos with LiCO Glass support for professional visual design.', ar: 'منصة تحرير فيديوهات متكاملة تدعم المونتاج، المؤثرات، الترجمة التلقائية، وتحويل الصوت إلى نص والعكس. توفر أدوات ذكية لتوليد الفيديوهات بجودة 4K مع دعم LiCO Glass لتصميم بصري احترافي.', zh: '一个集成的视频编辑平台，支持编辑、特效、自动翻译和语音转文本/文本转语音转换。它提供智能工具，用于生成支持 LiCO Glass 的 4K 视频，以实现专业的视觉设计。' },
+        desc_code_title: { en: '👨‍💻 ZG CODE', ar: '👨‍💻 ZG CODE', zh: '👨‍💻 ZG 代码' },
+        desc_code_p1: { en: 'An integrated Egyptian IDE developed by ZG TECHNOLOGY, offering smart programming tools and a built-in AI assistant. It supports writing and running over 10 programming languages like: Python, C++, Java, HTML, CSS, JavaScript, PHP, C#, SQL, Kotlin, and more.', ar: 'بيئة تطوير برمجية (IDE) متكاملة مصرية من تطوير ZG TECHNOLOGY، بتوفر أدوات برمجة ذكية ومساعد مدمج بالذكاء الاصطناعي. تدعم كتابة وتشغيل أكثر من 10 لغات برمجة مثل: Python – C++ – Java – HTML – CSS – JavaScript – PHP – C# – SQL – Kotlin وغيرهم.', zh: '由 ZG TECHNOLOGY 开发的埃及集成开发环境（IDE），提供智能编程工具和内置人工智能助手。它支持编写和运行超过 10 种编程语言，例如：Python、C++、Java、HTML、CSS、JavaScript、PHP、C#、SQL、Kotlin 等。' },
+        desc_code_p2: { en: 'Features: Generate ready-made code based on text or voice commands. Step-by-step code explanation for easy learning. Automatic bug detection and correction. Integration with ZGPT for generating smart programming solutions. A professional interface based on LiCOD Glass design to make the programming experience clearer and smoother.', ar: 'المميزات: توليد أكواد جاهزة بناءً على الأوامر النصية أو الصوتية. شرح الكود خطوة بخطوة لتسهيل التعلم والتعليم. كشف الأخطاء البرمجية وتصحيحها تلقائيًا. دعم التكامل مع ZGPT لتوليد حلول برمجية ذكية. واجهة احترافية تعتمد على تصميم LiCOD Glass لجعل تجربة البرمجة أكثر وضوحًا وسلاسة.', zh: '功能：根据文本或语音命令生成现成的代码。分步代码解释，便于学习。自动检测和纠正错误。与 ZGPT 集成以生成智能编程解决方案。基于 LiCOD Glass 设计的专业界面，使编程体验更清晰、更流畅。' },
+        desc_footer_p1: { en: '🇪🇬 An Egyptian idea and a strong step towards an Egyptian digital future that combines creativity and artificial intelligence. ZG NOTEBOOK D1 — From Egypt to the world. 🌍💪', ar: '🇪🇬 فكرة مصرية وخطوة قوية نحو مستقبل رقمي مصري يجمع بين الإبداع والذكاء الصناعي. ZG NOTEBOOK D1 — البداية من مصر نحو العالم. 🌍💪', zh: '🇪🇬 一个埃及的想法，是迈向结合创造力和人工智能的埃及数字未来的坚实一步。ZG NOTEBOOK D1——从埃及走向世界。 🌍💪' },
+        back_to_previous_view: { en: 'Back', ar: 'رجوع', zh: '返回' },
+        toggle_theme: { en: 'Toggle Theme', ar: 'تبديل الوضع', zh: '切换主题' },
+        settings_title: { en: 'Settings', ar: 'الإعدادات', zh: '设置'},
+        settings_appearance_title: { en: 'Appearance', ar: 'المظهر', zh: '外观' },
+        settings_primary_color: { en: 'Primary Color', ar: 'اللون الأساسي', zh: '主色' },
+        settings_animate_bg: { en: 'Animate Background', ar: 'تحريك الخلفية', zh: '动画背景' },
+        settings_gradient_title: { en: 'Animated Background Colors', ar: 'ألوان الخلفية المتحركة', zh: '动画背景颜色' },
+        settings_light_mode: { en: 'Light Mode', ar: 'الوضع الفاتح', zh: '浅色模式' },
+        settings_dark_mode: { en: 'Dark Mode', ar: 'الوضع الداكن', zh: '深色模式' },
+        settings_color_1: { en: 'Color 1', ar: 'اللون 1', zh: '颜色 1' },
+        settings_color_2: { en: 'Color 2', ar: 'اللون 2', zh: '颜色 2' },
+        settings_color_3: { en: 'Color 3', ar: 'اللون 3', zh: '颜色 3' },
+        settings_color_4: { en: 'Color 4', ar: 'اللون 4', zh: '颜色 4' },
+        settings_reset_title: { en: 'Reset', ar: 'إعادة تعيين', zh: '重置'},
+        settings_reset_desc: { en: 'If something goes wrong, you can reset all display settings to their default values.', ar: 'إذا حدث خطأ ما، يمكنك إعادة ضبط جميع إعدادات العرض إلى قيمها الافتراضية.', zh: '如果出现问题，您可以将所有显示和布局设置重置为默认值。'},
+        settings_reset_btn: { en: 'Reset All Settings', ar: 'إعادة ضبط كل الإعدادات', zh: '重置所有设置'},
+        settings_reset_confirm: { en: 'Are you sure you want to reset all settings to their defaults?', ar: 'هل أنت متأكد من رغبتك في إعادة ضبط جميع الإعدادات إلى الوضع الافتراضي؟', zh: '您确定要将所有设置重置为默认值吗？' },
+        close: { en: 'Close', ar: 'إغلاق', zh: '关闭' },
+        about_title: { en: 'About', ar: 'حول', zh: '关于' },
+        scroll_to_bottom_title: { en: 'Scroll Down', ar: 'النزول للأسفل', zh: '向下滚动' },
+        about_modal_title: { en: 'About the Developer', ar: 'حول المطور', zh: '关于开发者' },
+        about_name: { en: 'Ziad Gamal Shawky Muhammad Muhammad Yusuf', ar: 'زياد جمال شوقي محمد محمد يوسف', zh: '齐亚德·贾马尔·肖基·穆罕默德·穆罕默德·优素福' },
+        about_dob: { en: 'Date of Birth: 23/1/2003', ar: 'تاريخ الميلاد: 23/1/2003', zh: '出生日期：2003年1月23日' },
+        about_skills_title: { en: 'Abilities', ar: 'القدرات', zh: '能力' },
+        about_skill_1: { en: 'Creating and developing websites.', ar: 'إنشاء وتطوير مواقع الويب.', zh: '创建和开发网站。' },
+        about_skill_2: { en: 'Producing motion graphics videos with voice-overs in multiple dialects.', ar: 'إنتاج فيديوهات موشن جرافيك مع تعليق صوتي بلهجات متعددة.', zh: '制作带有多种方言配音的动态图形视频。' },
+        about_skill_3: { en: 'Designing Android and desktop applications (e.g., ZG ZEZO APPS, ZGPT).', ar: 'تصميم برامج اندرويد و برامج للكمبيوتر مثل ZG ZEZO APPS و ZGPT وغيرها.', zh: '设计安卓和桌面应用程序（例如 ZG ZEZO APPS, ZGPT）。' },
+        about_experience_title: { en: 'Key Works', ar: 'أبرز الأعمال', zh: '主要作品' },
+        about_exp_1: { en: 'Worked with Al Dar Al Arabi Saudi Company (19/5/2019).', ar: 'العمل مع شركة الدار العربي السعودية (19/5/2019).', zh: '与沙特阿拉伯达尔公司合作（2019年5月19日）。' },
+        about_exp_2: { en: 'Participated in the Great Quran project, developing apps for Android and iPhone.', ar: 'المشاركة في مشروع القرآن العظيم وتطوير برامج للأندرويد والآيفون.', zh: '参与“伟大的古兰经”项目，为安卓和iPhone开发应用程序。' },
+        about_exp_3: { en: 'Designed graphics for GAMES 2EGYPT.', ar: 'تصميم صور لـ GAMES 2EGYPT.', zh: '为GAMES 2EGYPT设计图形。' },
+        about_exp_5: { en: 'Contributor to projects at Huawei.', ar: 'أحد المشاركين في مشاريع شركة Huawei.', zh: '华为项目贡献者。' },
+        about_projects_title: { en: 'My Projects', ar: 'مشاريعي', zh: '我的项目' },
+        about_certs_title: { en: 'Certifications', ar: 'الشهادات المعتمدة', zh: '认证证书' },
+        about_contact_title: { en: 'For Business & Contact', ar: 'للتواصل والأعمال', zh: '商务与联系' },
+    };
+
+    let currentLanguage = 'ar';
+    window.translate = (key) => translations[key]?.[currentLanguage] || key;
+    function setLanguage(lang, save = true) {
+        currentLanguage = lang;
+        if (save) localStorage.setItem('notebook-lang', lang);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        body.classList.remove('lang-en', 'lang-ar', 'lang-zh');
+        body.classList.add(`lang-${lang}`);
+
+        document.querySelectorAll('[data-translate-key], [data-translate-title]').forEach(el => {
+            const key = el.dataset.translateKey || el.dataset.translateTitle;
+            if (!key || !translations[key] || !translations[key][lang]) return;
+             const target = el.querySelector('span') || el;
+             if (el.dataset.translateKey) { target.innerHTML = translations[key][lang]; }
+             if (el.dataset.translateTitle) { el.title = translations[key][lang]; }
+        });
+        
+        langButtons.forEach(btn => btn.classList.remove('active'));
+        document.querySelector(`.language-switcher button[data-lang="${lang}"]`).classList.add('active');
+        feather.replace();
+    }
+
+    langButtons.forEach(button => {
+        button.addEventListener('click', (e) => setLanguage(e.target.dataset.lang));
+    });
+
+    document.getElementById('services-toggle-btn').addEventListener('click', (e) => { e.stopPropagation(); const dropdown = document.getElementById('services-dropdown'); dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block'; });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.services-switcher')) { document.getElementById('services-dropdown').style.display = 'none'; } });
+
+    // --- Page/View Navigation ---
+    function showMainPage() { 
+        detailsPageContainer.classList.add('hidden'); 
+        mainPage.classList.remove('hidden'); 
+        window.scrollTo(0, 0); 
+    }
+    
+    function showDetailsPage() {
+        mainPage.classList.add('hidden');
+        detailsPageContainer.classList.remove('hidden');
+        window.scrollTo(0, 0);
+
+        const titles = detailsPageContainer.querySelectorAll('.product-details .description-section h3');
+        titles.forEach((title, index) => {
+            title.classList.remove('animate__animated', 'animate__fadeInUp');
+            setTimeout(() => {
+                title.classList.add('animate__animated', 'animate__fadeInUp');
+                title.style.setProperty('--animate-duration', '0.6s');
+            }, index * 100);
+        });
+    }
+
+    function checkScreenSize() {
+        if (window.innerWidth >= 992) {
+            mobileDetailsContainer.style.display = 'none';
+            desktopSummary.style.display = 'flex';
+            viewDetailsBtn.style.display = 'inline-flex';
+        } else {
+            mobileDetailsContainer.style.display = 'block';
+            desktopSummary.style.display = 'none';
+            viewDetailsBtn.style.display = 'none';
+        }
+    }
+    
+    viewDetailsBtn.addEventListener('click', showDetailsPage);
+    viewDetailsBtnMobile.addEventListener('click', showDetailsPage);
+    detailsPageCloseBtn.addEventListener('click', showMainPage);
+
+    // --- Modal & Settings Toggles ---
+    settingsToggleBtn.addEventListener('click', () => { settingsView.style.display = 'flex'; });
+    backFromSettingsBtn.addEventListener('click', () => { settingsView.style.display = 'none'; });
+    settingsView.addEventListener('click', (e) => { if (e.target === settingsView) { settingsView.style.display = 'none'; } });
+
+    aboutToggleBtn.addEventListener('click', () => { aboutModal.style.display = 'flex'; });
+    aboutModalCloseBtn.addEventListener('click', () => { aboutModal.style.display = 'none'; });
+    aboutModalCloseBtnFooter.addEventListener('click', () => { aboutModal.style.display = 'none'; });
+    aboutModal.addEventListener('click', (e) => { if (e.target === aboutModal) { aboutModal.style.display = 'none'; } });
+
+    // --- Product Gallery ---
+    const mainImage = document.querySelector('.product-gallery .main-image img');
+    const thumbnails = document.querySelectorAll('.product-gallery .thumbnails img');
+    thumbnails.forEach(thumb => {
+        thumb.addEventListener('click', () => { mainImage.src = thumb.src; thumbnails.forEach(t => t.classList.remove('active')); thumb.classList.add('active'); });
+    });
+
+    // --- "Buy Now" & Custom Alert ---
+    buyNowBtn.addEventListener('click', () => { customAlert.style.display = 'flex'; });
+    customAlertCloseBtn.addEventListener('click', () => { customAlert.style.display = 'none'; });
+    customAlert.addEventListener('click', (e) => { if (e.target === customAlert) customAlert.style.display = 'none'; });
+    
+    // --- Image Zoom Modal Logic ---
+    mainImageContainer.addEventListener('click', () => {
+        zoomedImage.src = mainImage.src;
+        imageZoomModal.style.display = 'flex';
+    });
+    imageZoomCloseBtn.addEventListener('click', () => { imageZoomModal.style.display = 'none'; });
+    imageZoomModal.addEventListener('click', (e) => { if (e.target === imageZoomModal) imageZoomModal.style.display = 'none'; });
+
+    // --- MODIFICATION START: Scroll to Bottom Button Logic ---
+    scrollToBottomBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    });
+
+    function handleScrollButtonVisibility() {
+        const scrollBuffer = 50; // pixels from bottom to hide button
+        if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - scrollBuffer) {
+            scrollToBottomBtn.classList.remove('visible');
+        } else {
+            scrollToBottomBtn.classList.add('visible');
+        }
+    }
+    window.addEventListener('scroll', handleScrollButtonVisibility);
+    // --- MODIFICATION END ---
+
+
+    // --- Settings Logic ---
+    function resetAllSettings() { if (!confirm(window.translate('settings_reset_confirm'))) return; Object.keys(localStorage).forEach(key => { if (key.startsWith('notebook-')) localStorage.removeItem(key); }); location.reload(); }
+    
+    primaryColorPicker.addEventListener('input', (e) => { const color = e.target.value; applyPrimaryColor(color); const currentTheme = body.classList.contains('dark-mode') ? 'dark' : 'light'; localStorage.setItem(`notebook-primaryColor-${currentTheme}`, color); });
+    animateBgToggle.addEventListener('change', (e) => { const isAnimated = e.target.checked; applyBackgroundAnimation(isAnimated); localStorage.setItem('notebook-bgAnimation', isAnimated); });
+    
+    // --- MODIFICATION START: Synchronize Gradient Color Pickers ---
+    gradientPickers.forEach(picker => {
+        picker.addEventListener('input', (e) => {
+            const cssVar = e.target.dataset.cssVar;
+            const color = e.target.value;
+            
+            // Apply the change to the current picker
+            applyGradientColor(cssVar, color);
+
+            // Find and update the counterpart
+            let counterpartCssVar;
+            if (cssVar.includes('-light-')) {
+                counterpartCssVar = cssVar.replace('-light-', '-dark-');
+            } else {
+                counterpartCssVar = cssVar.replace('-dark-', '-light-');
+            }
+            applyGradientColor(counterpartCssVar, color);
+            
+            // Save both colors to local storage to maintain sync on reload
+            let savedColors = JSON.parse(localStorage.getItem('notebook-gradientColors') || '{}');
+            savedColors[cssVar] = color;
+            savedColors[counterpartCssVar] = color;
+            localStorage.setItem('notebook-gradientColors', JSON.stringify(savedColors));
+        });
+    });
+    // --- MODIFICATION END ---
+
+    resetSettingsBtn.addEventListener('click', resetAllSettings);
+
+    function initialize() {
+        const savedTheme = localStorage.getItem('notebook-theme') || 'dark'; setGlobalTheme(savedTheme);
+        const savedLang = localStorage.getItem('notebook-lang') || 'ar'; setLanguage(savedLang, false);
+        const savedBgAnimation = localStorage.getItem('notebook-bgAnimation') !== 'false'; applyBackgroundAnimation(savedBgAnimation);
+        const savedGradientColors = JSON.parse(localStorage.getItem('notebook-gradientColors') || '{}');
+        const computedStyle = getComputedStyle(document.documentElement);
+        gradientPickers.forEach(picker => {
+            const cssVar = picker.dataset.cssVar; const savedColor = savedGradientColors[cssVar];
+            const defaultColor = computedStyle.getPropertyValue(cssVar).trim();
+            applyGradientColor(cssVar, savedColor || defaultColor);
+        });
+        checkScreenSize();
+        handleScrollButtonVisibility(); // Set initial state of scroll button
+        window.addEventListener('resize', checkScreenSize);
+        feather.replace();
+    }
+
+    initialize();
+});
+</script>
+
+</body>
+</html>
